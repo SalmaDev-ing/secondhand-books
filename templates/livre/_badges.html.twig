@@ -1,0 +1,3 @@
+<span class="badge text-bg-{{ livre.etat.couleur }}">{{ livre.etat.label }}</span>
+<span class="badge text-bg-{{ livre.collector ? 'dark' : 'light' }}">{{ livre.collector ? 'Collector' : 'Récent' }}</span>
+{% if livre.vendu %}<span class="badge text-bg-secondary">Vendu</span>{% endif %}

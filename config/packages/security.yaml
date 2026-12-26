@@ -1,0 +1,14 @@
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+    providers:
+        vendeurs:
+            entity: { class: App\Entity\User, property: email }
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+        main:
+            provider: vendeurs
+            form_login: { login_path: login, check_path: login, enable_csrf: true }
+            logout: { path: logout }

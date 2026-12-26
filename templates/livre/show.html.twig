@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<h1>{{ livre.titre }}</h1>
+{{ include('livre/_badges.html.twig') }}
+<p class="mt-3">Catégorie : {{ livre.categorie.libelle }}<br>Prix : <strong>{{ livre.prix }} MAD</strong><br>Date d’impression : {{ livre.dateImpression|date('d/m/Y') }}</p>
+<h2 class="h5">Contacter le vendeur</h2>
+{% if app.user %}
+  <p>{{ livre.vendeur.prenom }} {{ livre.vendeur.nom }}<br>
+  <a href="mailto:{{ livre.vendeur.email }}">{{ livre.vendeur.email }}</a><br>{{ livre.vendeur.telephone }}</p>
+{% else %}
+  <p><a href="{{ path('login') }}">Connectez-vous</a> pour voir ses coordonnées.</p>
+{% endif %}
+{% if app.user and (app.user == livre.vendeur or is_granted('ROLE_ADMIN')) %}
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-primary" href="{{ path('livre_edit', {id: livre.id}) }}">Modifier</a>
+    {% for action, texte in {vendu: 'Marquer comme vendu', supprimer: 'Supprimer'} %}
+      {% if action != 'vendu' or not livre.vendu %}
+      <form method="post" action="{{ path('livre_action', {id: livre.id, action: action}) }}" onsubmit="return confirm('Confirmer ?')">
+        <input type="hidden" name="_token" value="{{ csrf_token('livre' ~ livre.id) }}">
+        <button class="btn btn-{{ action == 'vendu' ? 'success' : 'danger' }}">{{ texte }}</button>
+      </form>
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+{% set f = app.request.query %}
+<form class="row g-2 mb-4">
+  <div class="col-md-4"><input class="form-control" name="q" value="{{ f.get('q') }}" placeholder="Titre" aria-label="Titre"></div>
+  <div class="col-md-2"><select class="form-select" name="categorie" aria-label="Catégorie"><option value="">Catégorie</option>
+    {% for c in categories %}<option value="{{ c.id }}" {{ f.get('categorie') == c.id ? 'selected' }}>{{ c.libelle }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><select class="form-select" name="vendeur" aria-label="Vendeur"><option value="">Vendeur</option>
+    {% for v in vendeurs %}<option value="{{ v.id }}" {{ f.get('vendeur') == v.id ? 'selected' }}>{{ v.prenom }} {{ v.nom }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><select class="form-select" name="etat" aria-label="État"><option value="">État</option>
+    {% for e in etats %}<option value="{{ e.value }}" {{ f.get('etat') == e.value ? 'selected' }}>{{ e.label }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Rechercher</button></div>
+</form>
+<div class="row g-3">
+  {% for livre in livres %}
+    <div class="col-sm-6 col-lg-4"><div class="card h-100"><div class="card-body">
+      <h2 class="h5"><a href="{{ path('livre_show', {id: livre.id}) }}">{{ livre.titre }}</a></h2>
+      {{ include('livre/_badges.html.twig') }}
+      <p class="mt-2 mb-0"><strong>{{ livre.prix }} MAD</strong><br>Imprimé le {{ livre.dateImpression|date('d/m/Y') }}</p>
+    </div></div></div>
+  {% else %}
+    <p>Aucun livre ne correspond à cette recherche.</p>
+  {% endfor %}
+</div>
+{% endblock %}
